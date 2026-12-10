@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's US News — Thursday, December 10, 2026 | English Reading Practice</title>
+<style>
+  :root{
+    --bg:#faf9f7;--card-bg:#fff;--text:#2d2d2d;--text-light:#5a5a5a;--accent-p:#b22234;--accent-e:#1a5f8a;--accent-r:#2d7d46;
+    --gold:#b7933a;--border:#e8e4df;--tag-bg:#f0ede8;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+    --shadow-lg:0 12px 40px rgba(0,0,0,.12);--radius:10px;--sidebar-w:200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;padding-left:var(--sidebar-w)}
+  #sidebar{
+    position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:#2c2c2c;color:#ccc;
+    overflow-y:auto;padding:20px 0;z-index:100;font-family:-apple-system,sans-serif;font-size:.82rem;
+    transition:transform .25s ease
+  }
+  #sidebar h3{color:#fff;font-size:.85rem;padding:8px 16px;border-bottom:1px solid #444;margin-bottom:8px;text-align:center}
+  #sidebar .date-link{display:block;padding:6px 16px;color:#aaa;text-decoration:none;transition:all .15s;border-left:3px solid transparent}
+  #sidebar .date-link:hover{color:#fff;background:#3a3a3a;border-left-color:var(--gold)}
+  #sidebar .date-link.active{color:#fff;background:#3a3a3a;border-left-color:var(--gold);font-weight:600}
+  #sidebar .no-archive{padding:16px;color:#666;font-size:.78rem;text-align:center}
+  #main{margin:0 auto;max-width:780px;padding:32px 28px 60px}
+  header{text-align:center;padding:36px 0 28px;border-bottom:2px solid var(--border);margin-bottom:32px}
+  header h1{font-size:1.75rem;font-weight:700;color:#1a1a1a}
+  header .date{font-size:.9rem;color:var(--text-light)}
+  .meta-bar{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:.82rem;color:var(--text-light)}
+  .meta-bar span{background:var(--tag-bg);padding:4px 14px;border-radius:20px}
+  .section{margin-bottom:40px}
+  .section-title{font-size:1.25rem;font-weight:700;margin-bottom:16px;padding-bottom:6px;border-bottom:3px solid;display:flex;align-items:center;gap:8px}
+  .section-title.politics{color:var(--accent-p);border-color:var(--accent-p)}
+  .section-title.economy{color:var(--accent-e);border-color:var(--accent-e)}
+  .section-title.research{color:var(--accent-r);border-color:var(--accent-r)}
+  .news-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow .3s,border-color .3s}
+  .news-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.08);border-color:#d8d2c8}
+  .news-card h3{font-size:1.08rem;font-weight:700;margin-bottom:10px;line-height:1.45}
+  .news-card p{font-size:.95rem;color:var(--text-light);margin-bottom:12px;text-align:justify}
+  .news-card .source{font-size:.78rem;color:#999;font-style:italic}
+  .news-card .wim{color:#8a6d20;font-size:.88rem;padding:6px 0 0}
+  .trans-toggle{margin:8px 0 12px;border:1px solid #e0d8c0;border-radius:8px;overflow:hidden}
+  .trans-toggle summary{padding:8px 14px;background:#faf6ec;cursor:pointer;font-size:.85rem;color:#8a6d20;font-weight:600;user-select:none}
+  .trans-toggle .trans-content{padding:12px 16px;background:#fffbee;color:#5a4a2a;font-size:.88rem;line-height:1.8}
+  .trans-toggle .trans-content p{color:#5a4a2a!important;margin-bottom:8px!important}
+  .cloud-badge{display:inline-block;background:#e8f5e9;color:#2d7d46;font-size:.7rem;padding:2px 10px;border-radius:10px;margin-left:8px;vertical-align:middle}
+  .tips{background:#f4f9ff;border-radius:var(--radius);padding:16px 22px;margin-bottom:32px;font-size:.88rem;color:#3a5a7c;line-height:1.7;display:flex;align-items:flex-start;gap:12px}
+  .tips .icon{font-size:1.4rem;flex-shrink:0}
+  .lookup-word{cursor:pointer;border-bottom:1.5px dotted transparent;transition:border-color .2s,background .2s;border-radius:2px;padding:0 1px}
+  .lookup-word:hover{border-bottom-color:var(--gold);background:rgba(183,147,58,.08)}
+  .lookup-word.active{background:rgba(183,147,58,.18);border-bottom-color:var(--gold)}
+  #word-popover{position:fixed;z-index:9999;background:#fffef9;border:1px solid #d8d0b8;border-radius:12px;box-shadow:var(--shadow-lg);padding:18px 22px;min-width:200px;max-width:320px;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1);pointer-events:none;font-family:-apple-system,sans-serif;word-break:break-word}
+  #word-popover.visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  #word-popover .pop-word{font-size:1.25rem;font-weight:700;color:#1a1a1a;margin-bottom:4px;font-family:Georgia,serif}
+  #word-popover .pop-pos{font-size:.75rem;color:#999;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+  #word-popover .pop-meaning{font-size:.92rem;color:#444;line-height:1.5;padding:8px 12px;background:#faf6ec;border-radius:6px;border-left:3px solid var(--gold)}
+  #word-popover .pop-meaning .zh{color:#6b4c1e;font-weight:600}
+  #word-popover .pop-close{position:absolute;top:8px;right:10px;width:24px;height:24px;border:none;background:none;cursor:pointer;font-size:1rem;color:#bbb;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:color .2s,background .2s}
+  #word-popover .pop-close:hover{color:#666;background:#f0ede8}
+  #sel-toolbar{position:fixed;z-index:9998;background:#2d2d2d;color:#fff;border-radius:8px;padding:6px 14px;font-size:.82rem;font-family:-apple-system,sans-serif;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .2s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+  #sel-toolbar.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+  #sel-toolbar:hover{background:#3d3d3d}
+  #history-panel{position:fixed;right:24px;bottom:80px;z-index:9990;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  #history-toggle{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.08);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative}
+  #history-toggle:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  #history-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:.65rem;font-family:-apple-system,sans-serif;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;opacity:0;transform:scale(0);transition:all .3s cubic-bezier(.16,1,.3,1)}
+  #history-badge.show{opacity:1;transform:scale(1)}
+  #history-list{background:#fffef9;border:1px solid #d8d0b8;border-radius:12px;box-shadow:var(--shadow-lg);padding:14px 16px;max-height:300px;overflow-y:auto;width:240px;font-family:-apple-system,sans-serif;font-size:.82rem;display:none;flex-direction:column;gap:8px}
+  #history-list.open{display:flex}
+  #history-list .h-item{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background .15s;gap:8px}
+  #history-list .h-item:hover{background:#faf6ec}
+  #history-list .h-word{font-weight:600;color:#1a1a1a}
+  #history-list .h-zh{color:#888;font-size:.78rem}
+  #history-clear{text-align:center;font-size:.72rem;color:#bbb;cursor:pointer;padding:4px;border-radius:4px;transition:color .2s}
+  #history-clear:hover{color:#c0392b}
+  footer{text-align:center;padding:24px 0 0;border-top:1px solid var(--border);font-size:.78rem;color:#aaa;margin-top:8px}
+  .news-card p,.news-card h3{-webkit-tap-highlight-color:transparent}
+  #sidebar-toggle{display:none}
+  #sidebar-backdrop{display:none}
+  @media(max-width:760px){
+    body{padding-left:0}
+    #main{margin:0 auto;padding:20px 14px 40px}
+    .news-card{padding:16px 18px}
+    #history-panel{right:12px;bottom:60px}
+    #word-popover{max-width:260px}
+    #sidebar{
+      display:block;position:fixed;left:0;top:0;width:260px;height:100vh;height:100dvh;
+      z-index:300;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+      box-shadow:4px 0 24px rgba(0,0,0,.3);overflow-y:auto;-webkit-overflow-scrolling:touch
+    }
+    #sidebar.open{transform:translateX(0)}
+    #sidebar-backdrop{
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:299;
+      opacity:0;transition:opacity .3s ease
+    }
+    #sidebar-backdrop.visible{display:block;opacity:1}
+    #sidebar-toggle{
+      display:flex;position:fixed;top:12px;left:12px;z-index:298;
+      width:40px;height:40px;border-radius:50%;background:#2c2c2c;color:#fff;
+      border:none;font-size:1.3rem;cursor:pointer;align-items:center;justify-content:center;
+      box-shadow:0 2px 8px rgba(0,0,0,.25);transition:background .2s;-webkit-tap-highlight-color:transparent;
+      -webkit-user-select:none;user-select:none
+    }
+    #sidebar-toggle:hover{background:#3a3a3a}
+    #sidebar-toggle:active{background:#4a4a4a}
+  }
+  @media(pointer:coarse){.news-card p,.news-card h3{cursor:default}}
+</style>
+</head>
+<body>
+<button id="sidebar-toggle" aria-label="Toggle date archive">&#9776;</button>
+<div id="sidebar-backdrop"></div>
+<div id="sidebar">
+  <h3>&#128197; Past Editions</h3>
+  <div id="sidebar-dates" class="no-archive">Loading...</div>
+</div>
+<div id="main">
+<header>
+  <h1>Today's US News Brief <span class="cloud-badge">&#9729; CLOUD</span></h1>
+  <div class="date">Thursday, December 10, 2026</div>
+  <div class="meta-bar">
+    <span>&#128214; ~30 min read</span><span>&#128272; TOEIC 600+</span><span>&#128451; Politics &middot; Economy &middot; Research</span>
+  </div>
+</header>
+<div class="tips">
+  <span class="icon">&#128161;</span>
+  <div>
+    <strong>Click any word</strong> to look up its Chinese meaning.
+    <strong>Click &ldquo;Chinese Translation&rdquo;</strong> under each article for full Chinese text.
+    Use the <strong>left sidebar</strong> to browse past editions.
+  </div>
+</div>
+<div class="section"><div class="section-title politics">&#127987; POLITICS</div>
+<div class="news-card">
+    <h3>1. Far-right party takes power in a German state for the first time since World War II</h3>
+    <p>On Tuesday, the far-right Alternative for Germany (AfD) party took power in the eastern state of Saxony-Anhalt, marking the first time such a party has led a German state government since the Nazi era. Ulrich Siegmund, the AfD's candidate for governor, was sworn in during a session that drew widespread attention and concern. The event has sent shockwaves through Germany's immigrant communities and political establishment.</p>
+<p>The AfD's rise in Saxony-Anhalt reflects growing support for right-wing populism in parts of Germany, particularly in the former East. Mainstream parties have vowed to oppose the AfD's agenda, but the party's new position gives it control over regional policies, including immigration and policing. Political analysts warn that this development could further polarize German politics ahead of national elections.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>极右翼政党二战后首次在德国一个州掌权</p>
+<p>周二，极右翼政党德国选择党（AfD）在东部州萨克森-安哈尔特掌权，这是自纳粹时代以来此类政党首次领导德国州政府。AfD的州长候选人乌尔里希·西格蒙德在一次引起广泛关注和担忧的会议上宣誓就职。这一事件在德国的移民社区和政治体制中引发了冲击波。</p>
+<p>AfD在萨克森-安哈尔特的崛起反映了德国部分地区，尤其是前东德地区，对右翼民粹主义日益增长的支持。主流政党已誓言反对AfD的议程，但该党的新地位使其能够控制包括移民和警务在内的地区政策。政治分析人士警告说，这一事态发展可能会在全国选举前进一步加剧德国政治的两极分化。</p>
+</div>
+</details>
+    <p class="source">Source: AP News — 2026-12-08</p>
+  </div>
+<div class="news-card">
+    <h3>2. Ocasio-Cortez’s Senate bid threatens to fracture the left’s path to 2028</h3>
+    <p>Representative Alexandria Ocasio-Cortez's decision to run for the Senate is creating tension among progressive Democrats, who had viewed her as a potential consensus candidate for the 2028 presidential race. Her Senate bid could split the left's support and complicate efforts to unite behind a single progressive leader. The move has sparked debate about the best strategy for advancing progressive policies.</p>
+<p>Some progressive groups worry that Ocasio-Cortez's Senate campaign will divert resources and attention from other important races. Others argue that her run will energize young and progressive voters, strengthening the movement. The outcome of her bid could reshape the Democratic Party's direction as it prepares for the next presidential election.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>奥卡西奥-科尔特斯的参议院竞选可能分裂左翼通往2028年之路</p>
+<p>众议员亚历山德里娅·奥卡西奥-科尔特斯决定竞选参议员，这在进步派民主党人中引发了紧张情绪，他们曾将她视为2028年总统竞选的潜在共识候选人。她的参议院竞选可能会分裂左翼的支持，并使团结在单一进步派领袖背后的努力复杂化。此举引发了关于推进进步政策的最佳策略的辩论。</p>
+<p>一些进步团体担心，奥卡西奥-科尔特斯的参议院竞选将分散其他重要竞选的资源和注意力。其他人则认为，她的竞选将激励年轻和进步选民，加强运动。她的竞选结果可能会重塑民主党在准备下一届总统选举时的方向。</p>
+</div>
+</details>
+    <p class="source">Source: The Washington Post — 2026-12-08</p>
+  </div>
+<div class="section-title economy">&#128176; ECONOMY</div>
+<div class="news-card">
+    <h3>3. Lululemon says it will exit footwear category, reports declining sales</h3>
+    <p>Lululemon announced on Tuesday that it will exit the footwear category and lay off employees in that segment as part of a restructuring effort. The company reported declining sales, reflecting broader challenges in the athletic apparel market. The decision comes as Lululemon faces increased competition and changing consumer preferences.</p>
+<p>The move is expected to allow Lululemon to focus on its core apparel business and improve profitability. Analysts suggest that the footwear market is highly competitive, dominated by established brands like Nike and Adidas. Lululemon's exit may signal a strategic retreat to strengthen its position in other product lines.</p>
+<p class="wim">&#128161; <strong>What this means for you:</strong> Lululemon's exit from footwear shows how hard it is to compete with established shoe brands. The company is refocusing on what it does best—yoga and athletic clothing—to recover from declining sales.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>Lululemon宣布退出鞋类业务，报告销售额下降</p>
+<p>Lululemon周二宣布，作为重组努力的一部分，将退出鞋类业务并裁员该部门。该公司报告销售额下降，反映了运动服装市场更广泛的挑战。这一决定出台之际，Lululemon正面临日益激烈的竞争和不断变化的消费者偏好。</p>
+<p>此举预计将使Lululemon能够专注于其核心服装业务并提高盈利能力。分析人士指出，鞋类市场竞争激烈，由耐克和阿迪达斯等成熟品牌主导。Lululemon的退出可能标志着一次战略撤退，以加强其在其他产品线中的地位。</p>
+<p class="trans-wim">&#128161; <strong>这意味着：</strong>Lululemon退出鞋类业务表明，与成熟的鞋类品牌竞争有多么困难。该公司正在重新聚焦其最擅长的领域——瑜伽和运动服装——以从销售额下降中恢复。</p>
+</div>
+</details>
+    <p class="source">Source: CNBC — 2026-12-08</p>
+  </div>
+<div class="news-card">
+    <h3>4. The Fed is expected to raise interest rates on Wednesday. How many more hikes could follow in 2027?</h3>
+    <p>The Federal Reserve is widely expected to raise interest rates on Wednesday as it continues its fight against inflation, which remains well above the central bank's 2% target. Economists predict that additional rate hikes may be necessary in 2027 if inflation persists. Higher interest rates aim to cool the economy by making borrowing more expensive.</p>
+<p>The potential for more hikes has significant implications for consumers and businesses, affecting mortgages, loans, and investment decisions. Financial markets are closely watching the Fed's signals for clues about future policy. Some analysts worry that aggressive rate increases could slow economic growth too much and trigger a recession.</p>
+<p class="wim">&#128161; <strong>What this means for you:</strong> The Fed raising rates means borrowing money will cost more for everyone—from home buyers to credit card users. If inflation stays high, rates could keep rising in 2027, which might slow down the economy but also help bring prices under control.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>美联储预计周三加息。2027年还可能有多少次加息？</p>
+<p>美联储预计将于周三加息，继续对抗通胀，目前通胀仍远高于央行2%的目标。经济学家预测，如果通胀持续，2027年可能需要进一步加息。提高利率旨在通过使借贷更加昂贵来冷却经济。</p>
+<p>进一步加息的可能性对消费者和企业具有重大影响，影响抵押贷款、贷款和投资决策。金融市场正密切关注美联储的信号，以寻找未来政策的线索。一些分析人士担心，激进的加息可能会过度减缓经济增长并引发衰退。</p>
+<p class="trans-wim">&#128161; <strong>这意味着：</strong>美联储加息意味着从购房者到信用卡用户，每个人借钱的成本都会更高。如果通胀保持高位，2027年利率可能会继续上升，这可能会减缓经济，但也有助于控制物价。</p>
+</div>
+</details>
+    <p class="source">Source: CBS News — 2026-12-08</p>
+  </div>
+<div class="section-title research">&#128300; RESEARCH</div>
+<div class="news-card">
+    <h3>5. China’s Tianwen-2 scoops up sample from Earth’s ‘quasi-moon’</h3>
+    <p>China has released images of its Tianwen-2 spacecraft collecting a rock sample from the surface of a near-Earth asteroid, making it only the third country to complete such a challenging maneuver. The asteroid, known as a quasi-moon, orbits the Sun near Earth and offers clues about the early solar system. The mission demonstrates China's growing capabilities in space exploration.</p>
+<p>The sample collection involved a complex sequence of maneuvers, including a careful approach and touch-and-go landing on the asteroid's surface. Scientists hope the returned samples will provide insights into the formation of planets and the origins of life. The success of Tianwen-2 boosts China's position in the global space race.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>中国天问二号从地球的“准卫星”上采集样本</p>
+<p>中国发布了其天问二号探测器从近地小行星表面采集岩石样本的图像，使其成为仅有的第三个完成这一高难度动作的国家。这颗被称为准卫星的小行星在地球附近绕太阳运行，为早期太阳系提供了线索。该任务展示了中国在太空探索方面日益增强的能力。</p>
+<p>样本采集涉及一系列复杂的动作，包括小心接近和在 asteroid 表面进行触地即走的着陆。科学家希望返回的样本能为行星形成和生命起源提供见解。天问二号的成功提升了中国在全球太空竞赛中的地位。</p>
+</div>
+</details>
+    <p class="source">Source: CNN — 2026-12-08</p>
+  </div>
+<div class="news-card">
+    <h3>6. Scientists discover the body’s hidden “off switch” for inflammation</h3>
+    <p>Scientists at University College London have uncovered a natural mechanism that helps the body switch off inflammation, potentially opening the door to safer treatments for arthritis, heart disease, and other chronic conditions. The researchers discovered that certain immune cells produce a molecule that signals the end of an inflammatory response. This finding could lead to new therapies that mimic this natural process.</p>
+<p>Chronic inflammation is linked to many diseases, and current treatments often have side effects. The discovery of this “off switch” could allow scientists to develop drugs that precisely control inflammation without suppressing the entire immune system. The research team is now exploring how to translate this finding into clinical applications.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>科学家发现人体隐藏的炎症“关闭开关”</p>
+<p>伦敦大学学院的科学家发现了一种帮助身体关闭炎症的自然机制，可能为关节炎、心脏病和其他慢性疾病开辟更安全的治疗方法。研究人员发现，某些免疫细胞会产生一种分子，发出炎症反应结束的信号。这一发现可能导致模仿这种自然过程的新疗法。</p>
+<p>慢性炎症与许多疾病有关，目前的治疗方法往往有副作用。这一“关闭开关”的发现可能使科学家能够开发出精确控制炎症而不抑制整个免疫系统的药物。研究团队现在正在探索如何将这一发现转化为临床应用。</p>
+</div>
+</details>
+    <p class="source">Source: Science Daily — 2026-12-08</p>
+  </div>
+</div>
+<footer>
+  <p>&#128218; Auto-generated via NewsAPI + DeepSeek | Cloud pipeline &mdash; GitHub Actions | Thursday, December 10, 2026</p>
+</footer>
+</div>
+
+<div id="word-popover">
+  <button class="pop-close" id="pop-close-btn">&times;</button>
+  <div class="pop-word" id="pop-word"></div><div class="pop-pos" id="pop-pos"></div><div class="pop-meaning" id="pop-meaning"></div>
+</div>
+<div id="sel-toolbar">&#128269; Look up "<span id="sel-word"></span>"</div>
+<div id="history-panel">
+  <div id="history-list"><div id="history-clear">Clear all</div></div>
+  <button id="history-toggle" title="Lookup History">&#128214;<span id="history-badge">0</span></button>
+</div>
+
+<script>
+var DICT = {    "above":"prep. 在……之上；adv. 在上面",
+    "additional":"adj. 额外的，附加的",
+    "adidas":"n. 阿迪达斯（品牌名）",
+    "advancing":"adj. 前进的，发展的；v. 推进",
+    "afd":"n. 德国选择党（专名缩写）",
+    "affecting":"v. 影响；adj. 感人的",
+    "agenda":"n. 议程，日程",
+    "aggressive":"adj. 激进的，积极进取的",
+    "ahead":"adv. 在前面，提前",
+    "aim":"n. 目标；v. 旨在",
+    "alexandria":"n. 亚历山大（地名/专名）",
+    "allow":"v. 允许，准许",
+    "alternative":"n. 替代方案；adj. 可替代的",
+    "among":"prep. 在……之中",
+    "analysts":"n. 分析师（复数）",
+    "announced":"v. 宣布（过去式）",
+    "apparel":"n. 服装，服饰",
+    "applications":"n. 申请，应用（复数）",
+    "approach":"n. 方法；v. 接近",
+    "argue":"v. 争论，主张",
+    "arthritis":"n. 关节炎",
+    "asteroid":"n. 小行星",
+    "athletic":"adj. 运动的，体育的",
+    "attention":"n. 注意力，关注",
+    "bank":"n. 银行",
+    "best":"adj. 最好的；adv. 最好地",
+    "bid":"n./v. 投标，出价",
+    "body":"n. 身体，机构",
+    "boosts":"n./v. 促进，提升（第三人称单数）",
+    "borrowing":"n. 借款，借贷",
+    "brands":"n. 品牌（复数）",
+    "broader":"adj. 更广泛的",
+    "business":"n. 商业，业务",
+    "businesses":"n. 企业（复数）",
+    "campaign":"n. 活动，竞选",
+    "candidate":"n. 候选人",
+    "capabilities":"n. 能力（复数）",
+    "careful":"adj. 小心的，仔细的",
+    "category":"n. 类别，范畴",
+    "cells":"n. 细胞（复数）",
+    "central":"adj. 中心的，中央的",
+    "certain":"adj. 确定的，某些",
+    "challenges":"n. 挑战（复数）",
+    "challenging":"adj. 具有挑战性的",
+    "changing":"adj. 变化的；v. 改变",
+    "china":"n. 中国",
+    "chronic":"adj. 慢性的",
+    "clinical":"adj. 临床的",
+    "closely":"adv. 密切地，紧密地",
+    "clues":"n. 线索（复数）",
+    "collecting":"v. 收集（动名词）",
+    "collection":"n. 收藏，收集",
+    "college":"n. 大学，学院",
+    "comes":"v. 来（第三人称单数）",
+    "communities":"n. 社区（复数）",
+    "company":"n. 公司",
+    "competition":"n. 竞争，比赛",
+    "competitive":"adj. 竞争的，有竞争力的",
+    "complete":"adj. 完整的；v. 完成",
+    "complex":"adj. 复杂的",
+    "complicate":"v. 使复杂化",
+    "concern":"n. 担忧；v. 涉及",
+    "conditions":"n. 条件，状况（复数）",
+    "consensus":"n. 共识",
+    "consumer":"n. 消费者",
+    "consumers":"n. 消费者（复数）",
+    "continues":"v. 继续（第三人称单数）",
+    "control":"n./v. 控制",
+    "cool":"adj. 凉爽的，酷的",
+    "core":"n. 核心；adj. 核心的",
+    "country":"n. 国家",
+    "creating":"v. 创造（动名词）",
+    "current":"adj. 当前的；n. 潮流",
+    "debate":"n./v. 辩论",
+    "decision":"n. 决定",
+    "decisions":"n. 决定（复数）",
+    "declining":"adj. 下降的；v. 衰退",
+    "democratic":"adj. 民主的",
+    "democrats":"n. 民主党人（复数）",
+    "demonstrates":"v. 证明，展示（第三人称单数）",
+    "develop":"v. 发展，开发",
+    "development":"n. 发展，开发",
+    "direction":"n. 方向",
+    "discover":"v. 发现",
+    "discovered":"v. 发现（过去式）",
+    "discovery":"n. 发现",
+    "disease":"n. 疾病",
+    "diseases":"n. 疾病（复数）",
+    "divert":"v. 转移，转向",
+    "dominated":"v. 主导（过去式）",
+    "door":"n. 门",
+    "drew":"v. 吸引，画（过去式）",
+    "drugs":"n. 药物（复数）",
+    "early":"adj./adv. 早期的，早",
+    "earth":"n. 地球",
+    "east":"n. 东方；adj. 东部的",
+    "eastern":"adj. 东部的",
+    "economic":"adj. 经济的",
+    "economists":"n. 经济学家（复数）",
+    "economy":"n. 经济",
+    "effects":"n. 影响，效果（复数）",
+    "effort":"n. 努力",
+    "efforts":"n. 努力（复数）",
+    "election":"n. 选举",
+    "elections":"n. 选举（复数）",
+    "employees":"n. 员工（复数）",
+    "end":"n. 结束，末端；v. 结束",
+    "energize":"v. 激励，使充满活力",
+    "entire":"adj. 整个的",
+    "era":"n. 时代",
+    "established":"adj. 已确立的；v. 建立",
+    "establishment":"n. 建立，机构",
+    "event":"n. 事件，活动",
+    "exit":"n./v. 退出，出口",
+    "expected":"adj. 预期的；v. 期待",
+    "expensive":"adj. 昂贵的",
+    "exploration":"n. 探索",
+    "exploring":"v. 探索（动名词）",
+    "faces":"n. 面孔（复数）；v. 面对",
+    "far-right":"adj. 极右翼的",
+    "fed":"n. 美联储；v. 喂养（过去式）",
+    "federal":"adj. 联邦的",
+    "fight":"n./v. 斗争，战斗",
+    "financial":"adj. 金融的，财务的",
+    "finding":"n. 发现，调查结果",
+    "first":"adj./adv. 第一，首先",
+    "focus":"n./v. 聚焦，重点",
+    "follow":"v. 跟随，关注",
+    "footwear":"n. 鞋类",
+    "formation":"n. 形成，构成",
+    "former":"adj. 前任的，以前的",
+    "fracture":"n. 骨折；v. 断裂",
+    "further":"adj./adv. 进一步的",
+    "future":"n. 未来；adj. 未来的",
+    "german":"adj. 德国的；n. 德国人",
+    "germany":"n. 德国",
+    "gives":"v. 给予（第三人称单数）",
+    "global":"adj. 全球的",
+    "government":"n. 政府",
+    "governor":"n. 州长，管理者",
+    "groups":"n. 群体，团体（复数）",
+    "growing":"adj. 增长的",
+    "growth":"n. 增长",
+    "heart":"n. 心脏",
+    "helps":"v. 帮助（第三人称单数）",
+    "hidden":"adj. 隐藏的",
+    "higher":"adj. 更高的",
+    "highly":"adv. 高度地，非常",
+    "hikes":"n. 上涨，加息（复数）",
+    "hope":"n./v. 希望",
+    "images":"n. 图像（复数）",
+    "immigrant":"n. 移民",
+    "immigration":"n. 移民，移居",
+    "immune":"adj. 免疫的",
+    "implications":"n. 影响，含义（复数）",
+    "important":"adj. 重要的",
+    "improve":"v. 改善，提高",
+    "including":"prep. 包括",
+    "increased":"adj. 增加的；v. 增加",
+    "increases":"n./v. 增加（复数/第三人称单数）",
+    "inflammation":"n. 炎症",
+    "inflammatory":"adj. 炎症的，煽动性的",
+    "inflation":"n. 通货膨胀",
+    "insights":"n. 洞见（复数）",
+    "interest":"n. 兴趣，利息",
+    "investment":"n. 投资",
+    "involved":"adj. 涉及的；v. 涉及",
+    "known":"adj. 已知的",
+    "landing":"n. 着陆，登陆",
+    "lay":"v. 放置，铺设",
+    "lead":"n./v. 领导，领先",
+    "leader":"n. 领导者",
+    "led":"v. 领导（过去式）",
+    "left":"adj. 左边的；v. 离开（过去式）",
+    "life":"n. 生活，生命",
+    "like":"prep. 像；v. 喜欢",
+    "lines":"n. 线条，台词（复数）",
+    "linked":"adj. 关联的；v. 连接",
+    "loans":"n. 贷款（复数）",
+    "london":"n. 伦敦",
+    "lululemon":"n. 露露乐蒙（品牌名）",
+    "mainstream":"n./adj. 主流（的）",
+    "making":"v. 制作（动名词）",
+    "maneuver":"n./v. 策略，操纵",
+    "maneuvers":"n. 策略，操纵（复数）",
+    "market":"n. 市场",
+    "markets":"n. 市场（复数）",
+    "marking":"v. 标记（动名词）",
+    "mechanism":"n. 机制",
+    "mimic":"v. 模仿",
+    "mission":"n. 任务，使命",
+    "molecule":"n. 分子",
+    "mortgages":"n. 抵押贷款（复数）",
+    "move":"n./v. 移动，举措",
+    "movement":"n. 运动，移动",
+    "national":"adj. 国家的，全国的",
+    "natural":"adj. 自然的",
+    "nazi":"n./adj. 纳粹（的）",
+    "near-earth":"adj. 近地的",
+    "necessary":"adj. 必要的",
+    "new":"adj. 新的",
+    "next":"adj. 下一个的",
+    "nike":"n. 耐克（品牌名）",
+    "now":"adv. 现在",
+    "ocasio-cortez":"n. 奥卡西奥-科尔特斯（人名）",
+    "offers":"n./v. 提供；报价",
+    "often":"adv. 经常",
+    "only":"adv./adj. 仅仅；唯一的",
+    "opening":"n. 开幕；空缺",
+    "oppose":"v. 反对",
+    "orbits":"n./v. 轨道；环绕",
+    "origins":"n. 起源",
+    "others":"pron. 其他人/物",
+    "outcome":"n. 结果",
+    "part":"n. 部分",
+    "particularly":"adv. 特别地",
+    "parties":"n. 政党；各方",
+    "parts":"n. 零件；部分",
+    "party":"n. 政党；聚会",
+    "path":"n. 路径",
+    "persists":"v. 持续",
+    "planets":"n. 行星",
+    "polarize":"v. 使两极分化",
+    "policies":"n. 政策",
+    "policing":"n. 治安维护",
+    "policy":"n. 政策",
+    "political":"adj. 政治的",
+    "politics":"n. 政治",
+    "populism":"n. 民粹主义",
+    "position":"n. 位置；职位",
+    "potential":"adj./n. 潜在的；潜力",
+    "potentially":"adv. 潜在地",
+    "power":"n. 权力；力量",
+    "precisely":"adv. 精确地",
+    "predict":"v. 预测",
+    "preferences":"n. 偏好",
+    "prepares":"v. 准备",
+    "presidential":"adj. 总统的",
+    "process":"n./v. 过程；处理",
+    "produce":"v. 生产",
+    "product":"n. 产品",
+    "profitability":"n. 盈利能力",
+    "progressive":"adj. 进步的",
+    "provide":"v. 提供",
+    "quasi-moon":"n. 准卫星",
+    "race":"n. 种族；竞赛",
+    "races":"n. 种族；竞赛",
+    "raise":"v. 提高；筹集",
+    "rate":"n. 比率",
+    "rates":"n. 比率",
+    "recession":"n. 经济衰退",
+    "reflecting":"v. 反映",
+    "reflects":"v. 反映",
+    "regional":"adj. 地区的",
+    "released":"v. 发布；释放",
+    "remains":"v. 仍然是；n. 遗迹",
+    "reported":"v. 报告",
+    "reports":"n./v. 报告",
+    "representative":"n. 代表",
+    "research":"n./v. 研究",
+    "researchers":"n. 研究人员",
+    "reserve":"n./v. 储备；预订",
+    "reshape":"v. 重塑",
+    "resources":"n. 资源",
+    "response":"n. 回应",
+    "restructuring":"n. 重组",
+    "retreat":"n./v. 撤退",
+    "returned":"v. 返回",
+    "right-wing":"adj. 右翼的",
+    "rise":"n./v. 上升",
+    "rock":"n. 岩石",
+    "run":"v. 运行；竞选",
+    "safer":"adj. 更安全的",
+    "sales":"n. 销售",
+    "sample":"n. 样本",
+    "samples":"n. 样本",
+    "saxony-anhalt":"n. 萨克森-安哈尔特（德国州名）",
+    "says":"v. 说",
+    "scientists":"n. 科学家",
+    "scoops":"n./v. 独家新闻；舀取",
+    "segment":"n. 部分；细分市场",
+    "senate":"n. 参议院",
+    "sent":"v. 发送",
+    "sequence":"n. 序列",
+    "session":"n. 会议；一段时间",
+    "shockwaves":"n. 冲击波",
+    "side":"n. 方面；一侧",
+    "siegmund":"n. 西格蒙德（人名）",
+    "signal":"n./v. 信号；示意",
+    "signals":"n./v. 信号",
+    "significant":"adj. 重要的；显著的",
+    "since":"prep./conj. 自从；因为",
+    "single":"adj. 单一的",
+    "slow":"adj. 缓慢的",
+    "solar":"adj. 太阳的",
+    "space":"n. 太空；空间",
+    "spacecraft":"n. 航天器",
+    "sparked":"v. 引发",
+    "split":"v./n. 分裂",
+    "state":"n. 州；状态",
+    "strategic":"adj. 战略的",
+    "strategy":"n. 战略",
+    "strengthen":"v. 加强",
+    "strengthening":"n./v. 加强",
+    "success":"n. 成功",
+    "suggest":"v. 建议；表明",
+    "sun":"n. 太阳",
+    "support":"n./v. 支持",
+    "suppressing":"v. 压制",
+    "surface":"n. 表面",
+    "switch":"n./v. 转换；开关",
+    "sworn":"adj. 宣誓的",
+    "system":"n. 系统",
+    "takes":"v. 采取；花费",
+    "target":"n./v. 目标；瞄准",
+    "team":"n. 团队",
+    "tension":"n. 紧张；张力",
+    "therapies":"n. 疗法",
+    "third":"adj. 第三的",
+    "threatens":"v. 威胁",
+    "tianwen-":"n. 天问（中国航天任务名）",
+    "time":"n. 时间",
+    "too":"adv. 也；太",
+    "took":"v. 采取（take的过去式）",
+    "touch-and-go":"adj. 一触即发的；不确定的",
+    "translate":"v. 翻译",
+    "treatments":"n. 治疗；处理",
+    "trigger":"v./n. 触发；扳机",
+    "tuesday":"n. 星期二",
+    "ulrich":"n. 乌尔里希（人名）",
+    "uncovered":"v. 揭露",
+    "unite":"v. 联合",
+    "university":"n. 大学",
+    "viewed":"v. 看待",
+    "voters":"n. 选民",
+    "vowed":"v. 发誓",
+    "war":"n. 战争",
+    "warn":"v. 警告",
+    "watching":"v. 观看",
+    "wednesday":"n. 星期三",
+    "well":"adv. 好地",
+    "widely":"adv. 广泛地",
+    "widespread":"adj. 广泛的",
+    "world":"n. 世界",
+    "worry":"n./v. 担忧",
+    "young":"adj. 年轻的"
+};
+var popover=document.getElementById('word-popover'),popWord=document.getElementById('pop-word'),popPos=document.getElementById('pop-pos'),popMeaning=document.getElementById('pop-meaning'),popClose=document.getElementById('pop-close-btn'),selToolbar=document.getElementById('sel-toolbar'),selWordSpan=document.getElementById('sel-word'),historyList=document.getElementById('history-list'),historyToggle=document.getElementById('history-toggle'),historyBadge=document.getElementById('history-badge'),popoverTimer=null,activeWordEl=null,lookupHistory=[];
+try{var saved=localStorage.getItem('wb_cloud_v2_history');if(saved)lookupHistory=JSON.parse(saved);updateBadge()}catch(e){}
+function norm(w){
+  w=w.trim().toLowerCase().replace(/[.,;:!?()"']+$/g,'').replace(/^[.,;:!?()"']+/g,'').replace(/'s$/g,'');
+  if(!w||w.length<3)return w;
+  var candidates=[w];
+  // try word-form reduction when exact form not in dict (checked by lookup)
+  if(w.length>4&&w.endsWith('ing'))candidates.push(w.slice(0,-3),w.slice(0,-3)+'e');
+  if(w.endsWith('ied'))candidates.push(w.slice(0,-3)+'y');
+  if(w.endsWith('ed'))candidates.push(w.slice(0,-2),w.slice(0,-1));
+  if(w.endsWith('es')&&!w.endsWith('ses'))candidates.push(w.slice(0,-2));
+  if(w.endsWith('s')&&!w.endsWith('ss'))candidates.push(w.slice(0,-1));
+  for(var i=0;i<candidates.length;i++){
+    if(DICT[candidates[i]])return candidates[i];
+  }
+  return w;
+}
+function lookup(raw){var w=norm(raw);if(!w||w.length<2)return null;if(DICT[w])return{word:raw.trim(),meaning:DICT[w]};var o=raw.trim().toLowerCase().replace(/[^\w\s-]/g,'');if(DICT[o])return{word:raw.trim(),meaning:DICT[o]};return null}
+function showPopover(x,y,word,meaning){if(popoverTimer){clearTimeout(popoverTimer);popoverTimer=null}var m=meaning.match(/^(\w+\.?)\s*(.*)/);popWord.textContent=word;popPos.textContent=m?m[1]:'';popMeaning.innerHTML='<span class="zh">'+(m?m[2]:meaning)+'</span>';var pw=popover.offsetWidth,ph=popover.offsetHeight,l=x+12,t=y-ph-8;if(t<10)t=y+20;if(l+pw>window.innerWidth-10)l=x-pw-12;if(l<10)l=10;popover.style.left=l+'px';popover.style.top=t+'px';popover.classList.add('visible')}
+function hidePopover(){popover.classList.remove('visible')}
+function addHistory(word,meaning){lookupHistory=lookupHistory.filter(function(h){return h.word!==word});lookupHistory.unshift({word:word,meaning:meaning});if(lookupHistory.length>30)lookupHistory.pop();try{localStorage.setItem('wb_cloud_v2_history',JSON.stringify(lookupHistory))}catch(e){};updateBadge();renderHistory()}
+function updateBadge(){var c=lookupHistory.length;historyBadge.textContent=c;if(c>0)historyBadge.classList.add('show');else historyBadge.classList.remove('show')}
+function renderHistory(){historyList.innerHTML='';var cd=document.createElement('div');cd.id='history-clear';cd.textContent='Clear all';cd.onclick=function(){lookupHistory=[];localStorage.removeItem('wb_cloud_v2_history');updateBadge();renderHistory()};historyList.appendChild(cd);lookupHistory.forEach(function(h){var d=document.createElement('div');d.className='h-item';var m=h.meaning.match(/^(\w+\.?)\s*(.*)/);d.innerHTML='<span class="h-word">'+h.word+'</span><span class="h-zh">'+(m?m[2]:h.meaning)+'</span>';historyList.appendChild(d)})}
+document.querySelectorAll('.news-card p:not(.wim):not(.source), .news-card h3').forEach(function(el){el.addEventListener('click',function(e){var sel=window.getSelection();if(sel.toString().trim())return;var range=document.caretRangeFromPoint(e.clientX,e.clientY);if(!range)return;var tn=range.startContainer;if(tn.nodeType!==Node.TEXT_NODE)return;var text=tn.textContent,off=range.startOffset,start=off;while(start>0&&/[\w'-]/.test(text[start-1]))start--;var end=off;while(end<text.length&&/[\w'-]/.test(text[end]))end++;var w=text.slice(start,end).trim();if(!w||w.length<2)return;var r=lookup(w);if(!r){hidePopover();return}if(activeWordEl)activeWordEl.classList.remove('active');var span=document.createElement('span');span.className='lookup-word active';span.textContent=w;var before=text.slice(0,start),after=text.slice(end);var p=tn.parentNode;p.insertBefore(document.createTextNode(before),tn);p.insertBefore(span,tn);p.insertBefore(document.createTextNode(after),tn);p.removeChild(tn);activeWordEl=span;setTimeout(function(){if(activeWordEl===span)span.classList.remove('active')},3000);var rect=span.getBoundingClientRect();showPopover(rect.left+rect.width/2,rect.top,r.word,r.meaning);addHistory(r.word,r.meaning)})});
+document.addEventListener('mouseup',function(e){setTimeout(function(){var sel=window.getSelection();var text=sel.toString().trim();if(!text||text.length<2||text.length>40){selToolbar.classList.remove('visible');return}var n=sel.anchorNode,ok=false;while(n){if(n.classList&&n.classList.contains('news-card')){ok=true;break}n=n.parentNode}if(!ok){selToolbar.classList.remove('visible');return}var rect=sel.getRangeAt(0).getBoundingClientRect();selWordSpan.textContent=text;var l=rect.left+rect.width/2-selToolbar.offsetWidth/2,t=rect.bottom+8;if(l<10)l=10;if(l+selToolbar.offsetWidth>window.innerWidth-10)l=window.innerWidth-selToolbar.offsetWidth-10;selToolbar.style.left=l+'px';selToolbar.style.top=t+'px';selToolbar.classList.add('visible');selToolbar._st=text},10)});
+selToolbar.addEventListener('click',function(){var text=selToolbar._st;if(!text)return;var pk=text.toLowerCase(),r=null;if(DICT[pk])r={word:text,meaning:DICT[pk]};else{var ws=text.split(/\s+/);for(var i=0;i<ws.length;i++){r=lookup(ws[i]);if(r)break}}if(r){var rect=selToolbar.getBoundingClientRect();showPopover(rect.left+rect.width/2,rect.top,r.word,r.meaning);addHistory(r.word,r.meaning)}selToolbar.classList.remove('visible');window.getSelection().removeAllRanges()});
+document.addEventListener('click',function(e){if(e.target.closest('.news-card'))return;if(popover.contains(e.target))return;if(e.target===selToolbar||selToolbar.contains(e.target))return;if(e.target.closest('#history-panel')||e.target.closest('#sidebar'))return;popoverTimer=setTimeout(hidePopover,200)});
+popover.addEventListener('mouseenter',function(){if(popoverTimer){clearTimeout(popoverTimer);popoverTimer=null}});
+popover.addEventListener('mouseleave',function(){popoverTimer=setTimeout(hidePopover,300)});
+popClose.addEventListener('click',function(e){e.stopPropagation();hidePopover()});
+window.addEventListener('scroll',function(){hidePopover();selToolbar.classList.remove('visible')},{passive:true});
+historyToggle.addEventListener('click',function(e){e.stopPropagation();renderHistory();historyList.classList.toggle('open')});
+document.addEventListener('click',function(e){if(!historyList.contains(e.target)&&e.target!==historyToggle&&!historyToggle.contains(e.target))historyList.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){hidePopover();selToolbar.classList.remove('visible');historyList.classList.remove('open')}});
+// Sidebar toggle (mobile overlay)
+(function(){
+  var sb=document.getElementById('sidebar'),st=document.getElementById('sidebar-toggle'),bd=document.getElementById('sidebar-backdrop');
+  function openSb(){sb.classList.add('open');bd.classList.add('visible');document.body.style.overflow='hidden'}
+  function closeSb(){sb.classList.remove('open');bd.classList.remove('visible');document.body.style.overflow=''}
+  st.addEventListener('click',function(e){e.stopPropagation();sb.classList.contains('open')?closeSb():openSb()});
+  bd.addEventListener('click',closeSb);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sb.classList.contains('open'))closeSb()});
+  // Close sidebar when a date link is clicked on mobile
+  sb.addEventListener('click',function(e){if(window.innerWidth<=760&&e.target.classList.contains('date-link'))closeSb()});
+  window.addEventListener('resize',function(){if(window.innerWidth>760)closeSb()});
+})();
+// Sidebar archive loader
+(function(){
+  var sd=document.getElementById('sidebar-dates');
+  fetch('/daily-en-news-cloud/archive/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(dates){
+    if(!dates.length){sd.innerHTML='<p>No archived editions yet.</p>';return}
+    var today='2026-12-10';sd.innerHTML='';
+    dates.forEach(function(d){var a=document.createElement('a');a.className='date-link';a.href='/daily-en-news-cloud/archive/'+d+'.html';a.textContent=d;if(d===today)a.classList.add('active');sd.appendChild(a)})
+  }).catch(function(){sd.innerHTML='<p>Archive index loading...</p>'})
+})();
+updateBadge();
+</script>
+</body>
+</html>
