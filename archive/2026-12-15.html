@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's US News — Tuesday, December 15, 2026 | English Reading Practice</title>
+<style>
+  :root{
+    --bg:#faf9f7;--card-bg:#fff;--text:#2d2d2d;--text-light:#5a5a5a;--accent-p:#b22234;--accent-e:#1a5f8a;--accent-r:#2d7d46;
+    --gold:#b7933a;--border:#e8e4df;--tag-bg:#f0ede8;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+    --shadow-lg:0 12px 40px rgba(0,0,0,.12);--radius:10px;--sidebar-w:200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;padding-left:var(--sidebar-w)}
+  #sidebar{
+    position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:#2c2c2c;color:#ccc;
+    overflow-y:auto;padding:20px 0;z-index:100;font-family:-apple-system,sans-serif;font-size:.82rem;
+    transition:transform .25s ease
+  }
+  #sidebar h3{color:#fff;font-size:.85rem;padding:8px 16px;border-bottom:1px solid #444;margin-bottom:8px;text-align:center}
+  #sidebar .date-link{display:block;padding:6px 16px;color:#aaa;text-decoration:none;transition:all .15s;border-left:3px solid transparent}
+  #sidebar .date-link:hover{color:#fff;background:#3a3a3a;border-left-color:var(--gold)}
+  #sidebar .date-link.active{color:#fff;background:#3a3a3a;border-left-color:var(--gold);font-weight:600}
+  #sidebar .no-archive{padding:16px;color:#666;font-size:.78rem;text-align:center}
+  #main{margin:0 auto;max-width:780px;padding:32px 28px 60px}
+  header{text-align:center;padding:36px 0 28px;border-bottom:2px solid var(--border);margin-bottom:32px}
+  header h1{font-size:1.75rem;font-weight:700;color:#1a1a1a}
+  header .date{font-size:.9rem;color:var(--text-light)}
+  .meta-bar{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:.82rem;color:var(--text-light)}
+  .meta-bar span{background:var(--tag-bg);padding:4px 14px;border-radius:20px}
+  .section{margin-bottom:40px}
+  .section-title{font-size:1.25rem;font-weight:700;margin-bottom:16px;padding-bottom:6px;border-bottom:3px solid;display:flex;align-items:center;gap:8px}
+  .section-title.politics{color:var(--accent-p);border-color:var(--accent-p)}
+  .section-title.economy{color:var(--accent-e);border-color:var(--accent-e)}
+  .section-title.research{color:var(--accent-r);border-color:var(--accent-r)}
+  .news-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px 26px;margin-bottom:16px;box-shadow:var(--shadow);transition:box-shadow .3s,border-color .3s}
+  .news-card:hover{box-shadow:0 3px 12px rgba(0,0,0,.08);border-color:#d8d2c8}
+  .news-card h3{font-size:1.08rem;font-weight:700;margin-bottom:10px;line-height:1.45}
+  .news-card p{font-size:.95rem;color:var(--text-light);margin-bottom:12px;text-align:justify}
+  .news-card .source{font-size:.78rem;color:#999;font-style:italic}
+  .news-card .wim{color:#8a6d20;font-size:.88rem;padding:6px 0 0}
+  .trans-toggle{margin:8px 0 12px;border:1px solid #e0d8c0;border-radius:8px;overflow:hidden}
+  .trans-toggle summary{padding:8px 14px;background:#faf6ec;cursor:pointer;font-size:.85rem;color:#8a6d20;font-weight:600;user-select:none}
+  .trans-toggle .trans-content{padding:12px 16px;background:#fffbee;color:#5a4a2a;font-size:.88rem;line-height:1.8}
+  .trans-toggle .trans-content p{color:#5a4a2a!important;margin-bottom:8px!important}
+  .cloud-badge{display:inline-block;background:#e8f5e9;color:#2d7d46;font-size:.7rem;padding:2px 10px;border-radius:10px;margin-left:8px;vertical-align:middle}
+  .tips{background:#f4f9ff;border-radius:var(--radius);padding:16px 22px;margin-bottom:32px;font-size:.88rem;color:#3a5a7c;line-height:1.7;display:flex;align-items:flex-start;gap:12px}
+  .tips .icon{font-size:1.4rem;flex-shrink:0}
+  .lookup-word{cursor:pointer;border-bottom:1.5px dotted transparent;transition:border-color .2s,background .2s;border-radius:2px;padding:0 1px}
+  .lookup-word:hover{border-bottom-color:var(--gold);background:rgba(183,147,58,.08)}
+  .lookup-word.active{background:rgba(183,147,58,.18);border-bottom-color:var(--gold)}
+  #word-popover{position:fixed;z-index:9999;background:#fffef9;border:1px solid #d8d0b8;border-radius:12px;box-shadow:var(--shadow-lg);padding:18px 22px;min-width:200px;max-width:320px;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1);pointer-events:none;font-family:-apple-system,sans-serif;word-break:break-word}
+  #word-popover.visible{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+  #word-popover .pop-word{font-size:1.25rem;font-weight:700;color:#1a1a1a;margin-bottom:4px;font-family:Georgia,serif}
+  #word-popover .pop-pos{font-size:.75rem;color:#999;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+  #word-popover .pop-meaning{font-size:.92rem;color:#444;line-height:1.5;padding:8px 12px;background:#faf6ec;border-radius:6px;border-left:3px solid var(--gold)}
+  #word-popover .pop-meaning .zh{color:#6b4c1e;font-weight:600}
+  #word-popover .pop-close{position:absolute;top:8px;right:10px;width:24px;height:24px;border:none;background:none;cursor:pointer;font-size:1rem;color:#bbb;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:color .2s,background .2s}
+  #word-popover .pop-close:hover{color:#666;background:#f0ede8}
+  #sel-toolbar{position:fixed;z-index:9998;background:#2d2d2d;color:#fff;border-radius:8px;padding:6px 14px;font-size:.82rem;font-family:-apple-system,sans-serif;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .2s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+  #sel-toolbar.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+  #sel-toolbar:hover{background:#3d3d3d}
+  #history-panel{position:fixed;right:24px;bottom:80px;z-index:9990;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  #history-toggle{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.08);cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative}
+  #history-toggle:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  #history-badge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:.65rem;font-family:-apple-system,sans-serif;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;opacity:0;transform:scale(0);transition:all .3s cubic-bezier(.16,1,.3,1)}
+  #history-badge.show{opacity:1;transform:scale(1)}
+  #history-list{background:#fffef9;border:1px solid #d8d0b8;border-radius:12px;box-shadow:var(--shadow-lg);padding:14px 16px;max-height:300px;overflow-y:auto;width:240px;font-family:-apple-system,sans-serif;font-size:.82rem;display:none;flex-direction:column;gap:8px}
+  #history-list.open{display:flex}
+  #history-list .h-item{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:6px;cursor:pointer;transition:background .15s;gap:8px}
+  #history-list .h-item:hover{background:#faf6ec}
+  #history-list .h-word{font-weight:600;color:#1a1a1a}
+  #history-list .h-zh{color:#888;font-size:.78rem}
+  #history-clear{text-align:center;font-size:.72rem;color:#bbb;cursor:pointer;padding:4px;border-radius:4px;transition:color .2s}
+  #history-clear:hover{color:#c0392b}
+  footer{text-align:center;padding:24px 0 0;border-top:1px solid var(--border);font-size:.78rem;color:#aaa;margin-top:8px}
+  .news-card p,.news-card h3{-webkit-tap-highlight-color:transparent}
+  #sidebar-toggle{display:none}
+  #sidebar-backdrop{display:none}
+  @media(max-width:760px){
+    body{padding-left:0}
+    #main{margin:0 auto;padding:20px 14px 40px}
+    .news-card{padding:16px 18px}
+    #history-panel{right:12px;bottom:60px}
+    #word-popover{max-width:260px}
+    #sidebar{
+      display:block;position:fixed;left:0;top:0;width:260px;height:100vh;height:100dvh;
+      z-index:300;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+      box-shadow:4px 0 24px rgba(0,0,0,.3);overflow-y:auto;-webkit-overflow-scrolling:touch
+    }
+    #sidebar.open{transform:translateX(0)}
+    #sidebar-backdrop{
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:299;
+      opacity:0;transition:opacity .3s ease
+    }
+    #sidebar-backdrop.visible{display:block;opacity:1}
+    #sidebar-toggle{
+      display:flex;position:fixed;top:12px;left:12px;z-index:298;
+      width:40px;height:40px;border-radius:50%;background:#2c2c2c;color:#fff;
+      border:none;font-size:1.3rem;cursor:pointer;align-items:center;justify-content:center;
+      box-shadow:0 2px 8px rgba(0,0,0,.25);transition:background .2s;-webkit-tap-highlight-color:transparent;
+      -webkit-user-select:none;user-select:none
+    }
+    #sidebar-toggle:hover{background:#3a3a3a}
+    #sidebar-toggle:active{background:#4a4a4a}
+  }
+  @media(pointer:coarse){.news-card p,.news-card h3{cursor:default}}
+</style>
+</head>
+<body>
+<button id="sidebar-toggle" aria-label="Toggle date archive">&#9776;</button>
+<div id="sidebar-backdrop"></div>
+<div id="sidebar">
+  <h3>&#128197; Past Editions</h3>
+  <div id="sidebar-dates" class="no-archive">Loading...</div>
+</div>
+<div id="main">
+<header>
+  <h1>Today's US News Brief <span class="cloud-badge">&#9729; CLOUD</span></h1>
+  <div class="date">Tuesday, December 15, 2026</div>
+  <div class="meta-bar">
+    <span>&#128214; ~30 min read</span><span>&#128272; TOEIC 600+</span><span>&#128451; Politics &middot; Economy &middot; Research</span>
+  </div>
+</header>
+<div class="tips">
+  <span class="icon">&#128161;</span>
+  <div>
+    <strong>Click any word</strong> to look up its Chinese meaning.
+    <strong>Click &ldquo;Chinese Translation&rdquo;</strong> under each article for full Chinese text.
+    Use the <strong>left sidebar</strong> to browse past editions.
+  </div>
+</div>
+<div class="section"><div class="section-title politics">&#127987; POLITICS</div>
+<div class="news-card">
+    <h3>1. Trump's Florida G20 summit will have a Mar-a-Lago dinner party but some missing leaders</h3>
+    <p>World leaders are gathering at President Donald Trump's Miami-area golf club for the Group of 20 summit, which opens Monday with sessions focused on economic growth and development. The talks are expected to cover governance of artificial intelligence, trade and the war in Ukraine. Some leaders are missing from the event, but the summit will still include a dinner party at Mar-a-Lago.</p>
+<p>The G20 brings together the world's largest economies to discuss global issues, and this year's meeting is unusual because it is held at a private club rather than a government venue. Trump has said the location will make the event more relaxed and productive. Critics argue that holding the summit at his property raises ethical questions about mixing business and diplomacy.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>特朗普佛罗里达G20峰会将设海湖庄园晚宴，但部分领导人缺席</p>
+<p>世界各国领导人正聚集在唐纳德·特朗普总统位于迈阿密地区的高尔夫俱乐部，参加二十国集团（G20）峰会。峰会于周一开幕，会议聚焦经济增长与发展。会谈预计将涵盖人工智能治理、贸易以及乌克兰战争。部分领导人缺席，但峰会仍将在海湖庄园举行晚宴。</p>
+<p>G20汇集了世界最大经济体，共同讨论全球问题。今年的会议不同寻常，因为它在一家私人俱乐部而非政府场所举行。特朗普表示，这一地点将使活动更加轻松且富有成效。批评者则认为，在他的产业举办峰会引起了对商业与外交混合的道德质疑。</p>
+</div>
+</details>
+    <p class="source">Source: AP News — 2026-12-14</p>
+  </div>
+<div class="news-card">
+    <h3>2. Documents show Vietnamese authorities have approved plans for a $920 million Trump Tower in Hanoi</h3>
+    <p>Documents viewed by The Associated Press show that Vietnamese authorities approved plans for a $920 million Trump Tower in Hanoi on Friday after an unusually swift review. Seven government ministries and the Communist Party committee were involved in the approval process. The project is a joint venture between Trump's company and a Vietnamese partner.</p>
+<p>The approval marks a significant step for the Trump Organization's expansion into Southeast Asia, where it has been seeking new deals. The tower is expected to include luxury residences, a hotel and commercial space. Construction is scheduled to begin next year, and the project is seen as a sign of warming business ties between the two countries.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>文件显示越南当局已批准在河内建设价值9.2亿美元的特朗普大厦</p>
+<p>美联社查阅的文件显示，越南当局在周五经过异常迅速的审查后，批准了在河内建设价值9.2亿美元的特朗普大厦的计划。七个政府部门和共产党委员会参与了审批过程。该项目是特朗普公司与越南合作伙伴的合资项目。</p>
+<p>这一批准标志着特朗普集团向东南亚扩张的重要一步，该公司一直在该地区寻求新交易。这座大厦预计将包括豪华住宅、酒店和商业空间。建设计划于明年开始，该项目被视为两国商业关系升温的迹象。</p>
+</div>
+</details>
+    <p class="source">Source: AP News — 2026-12-14</p>
+  </div>
+<div class="section-title economy">&#128176; ECONOMY</div>
+<div class="news-card">
+    <h3>3. BP Agrees to Sell U.K. North Sea Business for Up to $3.6 Billion</h3>
+    <p>BP has agreed to sell its U.K. North Sea oil and gas business for up to $3.6 billion as part of a plan to reduce debt. The company is targeting $20 billion in asset sales by the end of 2027. The buyer is a consortium led by the private equity firm HitecVision.</p>
+<p>The sale is part of BP's effort to streamline its operations and focus on low-carbon energy. The North Sea has been a key region for BP for decades, but aging fields and high costs have made it less profitable. The deal is expected to close in the second half of next year, subject to regulatory approval.</p>
+<p class="wim">&#128161; <strong>What this means for you:</strong> BP is selling older oil fields to pay down debt and invest in cleaner energy. This shows how major oil companies are changing their business models as the world moves toward renewable energy.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>英国石油公司同意以最高36亿美元出售英国北海业务</p>
+<p>英国石油公司（BP）已同意以最高36亿美元出售其英国北海油气业务，这是其减少债务计划的一部分。该公司目标是在2027年底前完成200亿美元的资产出售。买家是由私募股权公司HitecVision牵头的财团。</p>
+<p>此次出售是BP精简运营并专注于低碳能源努力的一部分。北海几十年来一直是BP的关键地区，但老化的油田和高成本使其利润下降。该交易预计将于明年下半年完成，但需获得监管批准。</p>
+<p class="trans-wim">&#128161; <strong>这意味着：</strong>BP正在出售较老的油田以偿还债务并投资于更清洁的能源。这表明随着世界向可再生能源转型，大型石油公司正在改变其商业模式。</p>
+</div>
+</details>
+    <p class="source">Source: The Wall Street Journal — 2026-12-14</p>
+  </div>
+<div class="news-card">
+    <h3>4. Japan Inc reports most bullish sentiment in three decades</h3>
+    <p>The Bank of Japan's quarterly business confidence survey showed the longest streak of optimism in 25 years. Large manufacturers reported their most positive sentiment in three decades, driven by strong demand for cars and electronics. The survey is closely watched as an indicator of the health of the world's third-largest economy.</p>
+<p>The upbeat results come as Japan's economy recovers from years of deflation and slow growth. Companies are benefiting from a weak yen, which makes exports cheaper, and from increased investment in new technologies. The central bank may use the data to decide when to raise interest rates, which are still very low.</p>
+<p class="wim">&#128161; <strong>What this means for you:</strong> Rising business confidence suggests Japan's economy is finally strengthening after decades of stagnation. This could lead the Bank of Japan to raise interest rates, which would affect global financial markets and the value of the yen.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>日本企业信心创三十年来最高</p>
+<p>日本银行季度企业信心调查显示，乐观情绪持续时间为25年来最长。大型制造商报告了三十年来最积极的情绪，这得益于汽车和电子产品的强劲需求。该调查作为世界第三大经济体健康状况的指标而受到密切关注。</p>
+<p>这一乐观结果出现之际，日本经济正从多年的通缩和缓慢增长中复苏。企业受益于日元疲软（使出口更便宜）以及对新技术的投资增加。央行可能利用这些数据来决定何时提高仍然很低的利率。</p>
+<p class="trans-wim">&#128161; <strong>这意味着：</strong>企业信心上升表明日本经济在经历数十年停滞后终于走强。这可能导致日本银行提高利率，从而影响全球金融市场和日元价值。</p>
+</div>
+</details>
+    <p class="source">Source: Financial Times — 2026-12-14</p>
+  </div>
+<div class="section-title research">&#128300; RESEARCH</div>
+<div class="news-card">
+    <h3>5. Scientists capture the first moments of electron motion in liquids</h3>
+    <p>An international research team has found a way to track electrons moving through water in the first moments after being released by light. Water is central to chemistry and life, but how electrons move through it has remained a fundamental scientific challenge. The new technique uses ultra-fast lasers to take snapshots of electron behavior on extremely short timescales.</p>
+<p>The findings could improve our understanding of chemical reactions and lead to better solar energy technologies. Electrons are tiny particles that carry negative charge and are essential to many chemical processes. By observing their motion in liquids, scientists hope to design more efficient batteries and catalysts (substances that speed up chemical reactions).</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>科学家捕捉到液体中电子运动的最初瞬间</p>
+<p>一个国际研究团队找到了一种方法，可以追踪电子在被光释放后的最初瞬间穿过水的过程。水是化学和生命的核心，但电子如何穿过水一直是一个基础科学挑战。这项新技术使用超快激光在极短的时间尺度上拍摄电子行为的快照。</p>
+<p>这些发现可以增进我们对化学反应的理解，并可能带来更好的太阳能技术。电子是携带负电荷的微小粒子，对许多化学过程至关重要。通过观察电子在液体中的运动，科学家希望设计出更高效的电池和催化剂（加速化学反应的物质）。</p>
+</div>
+</details>
+    <p class="source">Source: Phys.org — 2026-12-13</p>
+  </div>
+<div class="news-card">
+    <h3>6. NASA's Roman captures oddball stars blinking in Large Magellanic Cloud</h3>
+    <p>A new image from NASA's Nancy Grace Roman Space Telescope shows more than 10 million tangerine stars shining like fireflies in the Large Magellanic Cloud (LMC). The image centers on the 'bar' of stars offset from the middle of the LMC, a dwarf galaxy caught in a gravitational dance with our Milky Way. The telescope's wide field of view allows astronomers to study millions of stars at once.</p>
+<p>The Roman telescope, set to launch in the next few years, is designed to survey the sky with a field of view 100 times wider than the Hubble Space Telescope. Astronomers will use these images to study how stars form and evolve, and to search for exoplanets (planets outside our solar system). The LMC is a key target because it is close enough to study in detail.</p>
+    <details class="trans-toggle">
+    <summary>&#127760; Chinese Translation (点击展开)</summary>
+    <div class="trans-content"><p class="trans-title">&#128204; <strong>标题：</strong>NASA的罗曼望远镜捕捉到大麦哲伦云中闪烁的奇特恒星</p>
+<p>NASA的南希·格雷斯·罗曼空间望远镜拍摄的新图像显示，大麦哲伦云（LMC）中有超过1000万颗橘色恒星像萤火虫一样闪耀。图像聚焦于偏离LMC中心的恒星“棒”，LMC是一个与我们的银河系处于引力共舞中的矮星系。该望远镜的宽视野使天文学家能够同时研究数百万颗恒星。</p>
+<p>罗曼望远镜计划在未来几年发射，其设计视野比哈勃空间望远镜宽100倍，用于巡天观测。天文学家将利用这些图像研究恒星如何形成和演化，并寻找系外行星（太阳系外的行星）。LMC是一个关键目标，因为它距离足够近，可以详细研究。</p>
+</div>
+</details>
+    <p class="source">Source: Phys.org — 2026-12-13</p>
+  </div>
+</div>
+<footer>
+  <p>&#128218; Auto-generated via NewsAPI + DeepSeek | Cloud pipeline &mdash; GitHub Actions | Tuesday, December 15, 2026</p>
+</footer>
+</div>
+
+<div id="word-popover">
+  <button class="pop-close" id="pop-close-btn">&times;</button>
+  <div class="pop-word" id="pop-word"></div><div class="pop-pos" id="pop-pos"></div><div class="pop-meaning" id="pop-meaning"></div>
+</div>
+<div id="sel-toolbar">&#128269; Look up "<span id="sel-word"></span>"</div>
+<div id="history-panel">
+  <div id="history-list"><div id="history-clear">Clear all</div></div>
+  <button id="history-toggle" title="Lookup History">&#128214;<span id="history-badge">0</span></button>
+</div>
+
+<script>
+var DICT = {    "aging":"n. 老化；变老",
+    "agreed":"v. 同意（过去式）",
+    "agrees":"v. 同意（第三人称单数）",
+    "allows":"v. 允许；使能够",
+    "approval":"n. 批准；认可",
+    "approved":"adj. 经批准的；v. 批准（过去式）",
+    "argue":"v. 争论；主张",
+    "artificial":"adj. 人造的；人工的",
+    "asia":"n. 亚洲",
+    "asset":"n. 资产；财产",
+    "associated":"adj. 相关的；v. 关联",
+    "astronomers":"n. 天文学家（复数）",
+    "authorities":"n. 当局；权威（复数）",
+    "bank":"n. 银行；河岸",
+    "bar'":"n. 酒吧；条",
+    "batteries":"n. 电池（复数）",
+    "begin":"v. 开始",
+    "behavior":"n. 行为；举止",
+    "benefiting":"v. 受益；有利于",
+    "better":"adj. 更好的；adv. 更好地",
+    "billion":"n. 十亿",
+    "blinking":"adj. 闪烁的；v. 眨眼",
+    "bp":"n. 英国石油公司；基点",
+    "brings":"v. 带来（第三人称单数）",
+    "bullish":"adj. 看涨的；乐观的",
+    "business":"n. 商业；业务",
+    "buyer":"n. 买方；买家",
+    "capture":"v. 捕获；夺取",
+    "captures":"v. 捕获（第三人称单数）",
+    "carry":"v. 携带；运送",
+    "cars":"n. 汽车（复数）",
+    "catalysts":"n. 催化剂（复数）",
+    "caught":"v. 抓住（过去式）",
+    "centers":"n. 中心（复数）",
+    "central":"adj. 中心的；中央的",
+    "challenge":"n. 挑战；v. 挑战",
+    "charge":"n. 费用；v. 收费；指控",
+    "cheaper":"adj. 更便宜的",
+    "chemical":"adj. 化学的；n. 化学品",
+    "chemistry":"n. 化学",
+    "close":"adj. 接近的；v. 关闭",
+    "closely":"adv. 紧密地；密切地",
+    "cloud":"n. 云；云计算",
+    "club":"n. 俱乐部",
+    "come":"v. 来",
+    "commercial":"adj. 商业的；n. 广告",
+    "committee":"n. 委员会",
+    "communist":"adj. 共产主义的；n. 共产党员",
+    "companies":"n. 公司（复数）",
+    "company":"n. 公司",
+    "confidence":"n. 信心；信任",
+    "consortium":"n. 财团；联合体",
+    "construction":"n. 建设；施工",
+    "costs":"n. 成本（复数）",
+    "countries":"n. 国家（复数）",
+    "cover":"v. 覆盖；n. 封面",
+    "critics":"n. 批评者（复数）",
+    "dance":"n. 舞蹈；v. 跳舞",
+    "data":"n. 数据",
+    "deal":"n. 交易；v. 处理",
+    "deals":"n. 交易（复数）",
+    "debt":"n. 债务",
+    "decades":"n. 十年（复数）",
+    "decide":"v. 决定",
+    "deflation":"n. 通货紧缩",
+    "demand":"n. 需求；v. 要求",
+    "design":"n. 设计；v. 设计",
+    "designed":"adj. 设计的；v. 设计（过去式）",
+    "detail":"n. 细节",
+    "development":"n. 发展；开发",
+    "dinner":"n. 晚餐",
+    "diplomacy":"n. 外交",
+    "discuss":"v. 讨论",
+    "documents":"n. 文件（复数）",
+    "donald":"n. 唐纳德（人名）",
+    "driven":"adj. 驱动的；v. 驾驶（过去分词）",
+    "dwarf":"adj. 矮小的；v. 使相形见绌",
+    "economic":"adj. 经济的",
+    "economies":"n. 经济体（复数）",
+    "economy":"n. 经济",
+    "efficient":"adj. 高效的",
+    "effort":"n. 努力",
+    "electron":"n. 电子",
+    "electronics":"n. 电子产品；电子学",
+    "electrons":"n. 电子（复数）",
+    "end":"n. 结束；v. 结束",
+    "energy":"n. 能源；能量",
+    "enough":"adj. 足够的；adv. 足够地",
+    "equity":"n. 股权；权益",
+    "essential":"adj. 必要的；本质的",
+    "ethical":"adj. 道德的；伦理的",
+    "event":"n. 事件；活动",
+    "evolve":"v. 演变；进化",
+    "exoplanets":"n. 系外行星（复数）",
+    "expansion":"n. 扩张；扩展",
+    "expected":"adj. 预期的；v. 预期（过去式）",
+    "exports":"n. 出口（复数）",
+    "extremely":"adv. 极其；非常",
+    "field":"n. 领域；田地",
+    "fields":"n. 领域（复数）",
+    "findings":"n. 调查结果；发现（复数）",
+    "fireflies":"n. 萤火虫（复数）",
+    "firm":"n. 公司；adj. 坚定的",
+    "first":"adj. 第一的；adv. 首先",
+    "florida":"n. 佛罗里达（美国州名）",
+    "focus":"n. 焦点；v. 聚焦",
+    "focused":"adj. 专注的；v. 聚焦（过去式）",
+    "form":"n. 形式；表格；v. 形成",
+    "found":"v. 发现（过去式）；建立",
+    "friday":"n. 星期五",
+    "fundamental":"adj. 基本的；根本的",
+    "galaxy":"n. 星系；银河",
+    "gas":"n. 气体；汽油",
+    "gathering":"n. 聚会；收集",
+    "global":"adj. 全球的",
+    "golf":"n. 高尔夫球",
+    "governance":"n. 治理；管理",
+    "government":"n. 政府",
+    "grace":"n. 优雅；恩惠",
+    "gravitational":"adj. 引力的",
+    "group":"n. 集团；组",
+    "growth":"n. 增长；发展",
+    "half":"n. 一半；adj. 一半的",
+    "hanoi":"n. 河内（越南首都）",
+    "health":"n. 健康",
+    "held":"v. 举行（过去式）；持有",
+    "high":"adj. 高的；adv. 高地",
+    "hitecvision":"n. 挪威私募股权公司（专名）",
+    "holding":"n. 控股；持有",
+    "hope":"n. 希望；v. 希望",
+    "hotel":"n. 酒店",
+    "hubble":"n. 哈勃（望远镜）",
+    "image":"n. 图像；形象",
+    "images":"n. 图像（复数）",
+    "improve":"v. 改善；提高",
+    "inc":"n. 股份有限公司（缩写）",
+    "include":"v. 包括",
+    "increased":"adj. 增加的；v. 增加（过去式）",
+    "indicator":"n. 指标；指示器",
+    "intelligence":"n. 情报；智力",
+    "interest":"n. 利息；兴趣",
+    "international":"adj. 国际的",
+    "investment":"n. 投资",
+    "involved":"adj. 涉及的；v. 涉及（过去式）",
+    "issues":"n. 问题（复数）",
+    "japan":"n. 日本",
+    "joint":"adj. 联合的；n. 关节",
+    "key":"adj. 关键的；n. 钥匙",
+    "large":"adj. 大的",
+    "largest":"adj. 最大的",
+    "lasers":"n. 激光（复数）",
+    "launch":"v. 发射；推出；n. 发布",
+    "lead":"v. 领导；n. 铅",
+    "leaders":"n. 领导人（复数）",
+    "led":"v. 领导（过去式）",
+    "less":"adj. 更少的；adv. 更少地",
+    "life":"n. 生命；生活",
+    "light":"n. 光；adj. 轻的",
+    "like":"prep. 像；v. 喜欢",
+    "liquids":"n. 液体（复数）",
+    "lmc":"n. 大麦哲伦云（缩写）",
+    "location":"n. 位置；地点",
+    "longest":"adj. 最长的",
+    "low":"adj. 低的；adv. 低地",
+    "low-carbon":"adj. 低碳的",
+    "luxury":"n. 奢侈品；adj. 奢华的",
+    "made":"v. 制造（过去式）",
+    "magellanic":"adj. 麦哲伦的（专名）",
+    "make":"v. 制造；使",
+    "makes":"v. 制造（第三人称单数）",
+    "manufacturers":"n. 制造商（复数）",
+    "mar-a-lago":"n. 海湖庄园（专名）",
+    "marks":"n. 标记（复数）；v. 标志着",
+    "meeting":"n. 会议",
+    "miami-area":"n. 迈阿密地区",
+    "middle":"n. 中间；adj. 中间的",
+    "milky":"adj. 银河的；乳状的",
+    "million":"n. 百万",
+    "millions":"n. 数百万",
+    "ministries":"n. 部委（复数）",
+    "missing":"adj. 缺失的；v. 错过（现在分词）",
+    "mixing":"n. 混合；v. 混合（现在分词）",
+    "moments":"n. 时刻（复数）",
+    "monday":"n. 星期一",
+    "motion":"n. 运动；动议",
+    "move":"v. 移动；n. 举措",
+    "moving":"adj. 移动的；v. 移动（现在分词）",
+    "nancy":"n. 南希（人名）",
+    "nasa":"n. 美国国家航空航天局",
+    "negative":"adj. 负面的；消极的",
+    "new":"adj. 新的",
+    "next":"adj. 下一个的；adv. 接下来",
+    "north":"n. 北方；adj. 北方的",
+    "observing":"v. 观察（现在分词）",
+    "oddball":"adj. 古怪的；n. 怪人",
+    "offset":"v. 抵消；n. 补偿",
+    "oil":"n. 石油；油",
+    "once":"adv. 曾经；一旦",
+    "opens":"v. 打开（第三人称单数）",
+    "operations":"n. 运营；业务（复数）",
+    "optimism":"n. 乐观",
+    "organization":"n. 组织",
+    "outside":"adj. 外部的；prep. 在…外面",
+    "part":"n. 部分",
+    "particles":"n. 粒子",
+    "partner":"n. 合作伙伴",
+    "party":"n. 一方；政党",
+    "plan":"n. 计划；v. 计划",
+    "planets":"n. 行星",
+    "plans":"n. 计划",
+    "positive":"adj. 积极的",
+    "president":"n. 总裁；总统",
+    "press":"n. 新闻界；v. 按",
+    "private":"adj. 私人的",
+    "process":"n. 过程；v. 处理",
+    "processes":"n. 过程",
+    "productive":"adj. 富有成效的",
+    "profitable":"adj. 有利可图的",
+    "project":"n. 项目",
+    "property":"n. 财产；房产",
+    "quarterly":"adj. 季度的；adv. 每季度",
+    "questions":"n. 问题",
+    "raise":"v. 提高；筹集",
+    "raises":"v. 提高",
+    "rates":"n. 比率；费率",
+    "rather":"adv. 相当；宁愿",
+    "reactions":"n. 反应",
+    "recovers":"v. 恢复",
+    "reduce":"v. 减少",
+    "region":"n. 地区",
+    "regulatory":"adj. 监管的",
+    "relaxed":"adj. 放松的",
+    "released":"v. 发布；释放",
+    "remained":"v. 保持；仍然",
+    "reported":"v. 报告",
+    "reports":"n. 报告",
+    "research":"n. 研究",
+    "residences":"n. 住宅",
+    "results":"n. 结果",
+    "review":"n. 审查；v. 审查",
+    "roman":"adj. 罗马的",
+    "said":"v. 说",
+    "sale":"n. 销售",
+    "sales":"n. 销售额",
+    "scheduled":"adj. 预定的",
+    "scientific":"adj. 科学的",
+    "scientists":"n. 科学家",
+    "sea":"n. 海",
+    "search":"n. 搜索；v. 搜索",
+    "second":"adj. 第二的；n. 秒",
+    "seeking":"v. 寻求",
+    "seen":"v. 看见",
+    "sell":"v. 出售",
+    "sentiment":"n. 情绪；看法",
+    "sessions":"n. 会议；时段",
+    "set":"v. 设定；n. 一套",
+    "seven":"num. 七",
+    "shining":"adj. 闪耀的",
+    "short":"adj. 短的",
+    "show":"v. 显示；n. 展览",
+    "showed":"v. 显示",
+    "shows":"v. 显示；n. 节目",
+    "sign":"n. 标志；v. 签署",
+    "significant":"adj. 显著的",
+    "sky":"n. 天空",
+    "slow":"adj. 缓慢的",
+    "snapshots":"n. 快照",
+    "solar":"adj. 太阳的",
+    "southeast":"n. 东南；adj. 东南的",
+    "space":"n. 空间；太空",
+    "speed":"n. 速度",
+    "stars":"n. 星星",
+    "step":"n. 步骤",
+    "still":"adv. 仍然",
+    "streak":"n. 连续；一系列",
+    "streamline":"v. 精简；使高效",
+    "strong":"adj. 强劲的",
+    "study":"n. 研究；v. 学习",
+    "subject":"n. 主题；科目",
+    "substances":"n. 物质",
+    "summit":"n. 峰会；顶峰",
+    "survey":"n. 调查",
+    "swift":"adj. 迅速的",
+    "system":"n. 系统",
+    "take":"v. 采取；拿",
+    "talks":"n. 会谈",
+    "tangerine":"n. 橘子",
+    "target":"n. 目标；v. 瞄准",
+    "targeting":"v. 针对",
+    "team":"n. 团队",
+    "technique":"n. 技术；技巧",
+    "technologies":"n. 技术",
+    "telescope":"n. 望远镜",
+    "than":"conj. 比",
+    "third-largest":"adj. 第三大的",
+    "three":"num. 三",
+    "ties":"n. 关系；联系",
+    "times":"n. 次数；倍",
+    "timescales":"n. 时间尺度",
+    "tiny":"adj. 微小的",
+    "together":"adv. 一起",
+    "tower":"n. 塔",
+    "track":"n. 轨道；v. 追踪",
+    "trade":"n. 贸易",
+    "trump":"n. 特朗普（人名）",
+    "two":"num. 二",
+    "ukraine":"n. 乌克兰",
+    "ultra-fast":"adj. 超快的",
+    "understanding":"n. 理解",
+    "unusual":"adj. 不寻常的",
+    "unusually":"adv. 异常地",
+    "upbeat":"adj. 乐观的",
+    "use":"v. 使用；n. 用途",
+    "uses":"v. 使用",
+    "venture":"n. 风险投资；v. 冒险",
+    "venue":"n. 场地",
+    "very":"adv. 非常",
+    "vietnamese":"adj. 越南的；n. 越南人",
+    "view":"n. 观点；v. 看待",
+    "viewed":"v. 看待",
+    "war":"n. 战争",
+    "warming":"n. 变暖",
+    "watched":"v. 观看",
+    "water":"n. 水",
+    "way":"n. 方式；道路",
+    "weak":"adj. 疲软的",
+    "wide":"adj. 广泛的",
+    "wider":"adj. 更广泛的",
+    "world":"n. 世界",
+    "year":"n. 年",
+    "years":"n. 年",
+    "yen":"n. 日元"
+};
+var popover=document.getElementById('word-popover'),popWord=document.getElementById('pop-word'),popPos=document.getElementById('pop-pos'),popMeaning=document.getElementById('pop-meaning'),popClose=document.getElementById('pop-close-btn'),selToolbar=document.getElementById('sel-toolbar'),selWordSpan=document.getElementById('sel-word'),historyList=document.getElementById('history-list'),historyToggle=document.getElementById('history-toggle'),historyBadge=document.getElementById('history-badge'),popoverTimer=null,activeWordEl=null,lookupHistory=[];
+try{var saved=localStorage.getItem('wb_cloud_v2_history');if(saved)lookupHistory=JSON.parse(saved);updateBadge()}catch(e){}
+function norm(w){
+  w=w.trim().toLowerCase().replace(/[.,;:!?()"']+$/g,'').replace(/^[.,;:!?()"']+/g,'').replace(/'s$/g,'');
+  if(!w||w.length<3)return w;
+  var candidates=[w];
+  // try word-form reduction when exact form not in dict (checked by lookup)
+  if(w.length>4&&w.endsWith('ing'))candidates.push(w.slice(0,-3),w.slice(0,-3)+'e');
+  if(w.endsWith('ied'))candidates.push(w.slice(0,-3)+'y');
+  if(w.endsWith('ed'))candidates.push(w.slice(0,-2),w.slice(0,-1));
+  if(w.endsWith('es')&&!w.endsWith('ses'))candidates.push(w.slice(0,-2));
+  if(w.endsWith('s')&&!w.endsWith('ss'))candidates.push(w.slice(0,-1));
+  for(var i=0;i<candidates.length;i++){
+    if(DICT[candidates[i]])return candidates[i];
+  }
+  return w;
+}
+function lookup(raw){var w=norm(raw);if(!w||w.length<2)return null;if(DICT[w])return{word:raw.trim(),meaning:DICT[w]};var o=raw.trim().toLowerCase().replace(/[^\w\s-]/g,'');if(DICT[o])return{word:raw.trim(),meaning:DICT[o]};return null}
+function showPopover(x,y,word,meaning){if(popoverTimer){clearTimeout(popoverTimer);popoverTimer=null}var m=meaning.match(/^(\w+\.?)\s*(.*)/);popWord.textContent=word;popPos.textContent=m?m[1]:'';popMeaning.innerHTML='<span class="zh">'+(m?m[2]:meaning)+'</span>';var pw=popover.offsetWidth,ph=popover.offsetHeight,l=x+12,t=y-ph-8;if(t<10)t=y+20;if(l+pw>window.innerWidth-10)l=x-pw-12;if(l<10)l=10;popover.style.left=l+'px';popover.style.top=t+'px';popover.classList.add('visible')}
+function hidePopover(){popover.classList.remove('visible')}
+function addHistory(word,meaning){lookupHistory=lookupHistory.filter(function(h){return h.word!==word});lookupHistory.unshift({word:word,meaning:meaning});if(lookupHistory.length>30)lookupHistory.pop();try{localStorage.setItem('wb_cloud_v2_history',JSON.stringify(lookupHistory))}catch(e){};updateBadge();renderHistory()}
+function updateBadge(){var c=lookupHistory.length;historyBadge.textContent=c;if(c>0)historyBadge.classList.add('show');else historyBadge.classList.remove('show')}
+function renderHistory(){historyList.innerHTML='';var cd=document.createElement('div');cd.id='history-clear';cd.textContent='Clear all';cd.onclick=function(){lookupHistory=[];localStorage.removeItem('wb_cloud_v2_history');updateBadge();renderHistory()};historyList.appendChild(cd);lookupHistory.forEach(function(h){var d=document.createElement('div');d.className='h-item';var m=h.meaning.match(/^(\w+\.?)\s*(.*)/);d.innerHTML='<span class="h-word">'+h.word+'</span><span class="h-zh">'+(m?m[2]:h.meaning)+'</span>';historyList.appendChild(d)})}
+document.querySelectorAll('.news-card p:not(.wim):not(.source), .news-card h3').forEach(function(el){el.addEventListener('click',function(e){var sel=window.getSelection();if(sel.toString().trim())return;var range=document.caretRangeFromPoint(e.clientX,e.clientY);if(!range)return;var tn=range.startContainer;if(tn.nodeType!==Node.TEXT_NODE)return;var text=tn.textContent,off=range.startOffset,start=off;while(start>0&&/[\w'-]/.test(text[start-1]))start--;var end=off;while(end<text.length&&/[\w'-]/.test(text[end]))end++;var w=text.slice(start,end).trim();if(!w||w.length<2)return;var r=lookup(w);if(!r){hidePopover();return}if(activeWordEl)activeWordEl.classList.remove('active');var span=document.createElement('span');span.className='lookup-word active';span.textContent=w;var before=text.slice(0,start),after=text.slice(end);var p=tn.parentNode;p.insertBefore(document.createTextNode(before),tn);p.insertBefore(span,tn);p.insertBefore(document.createTextNode(after),tn);p.removeChild(tn);activeWordEl=span;setTimeout(function(){if(activeWordEl===span)span.classList.remove('active')},3000);var rect=span.getBoundingClientRect();showPopover(rect.left+rect.width/2,rect.top,r.word,r.meaning);addHistory(r.word,r.meaning)})});
+document.addEventListener('mouseup',function(e){setTimeout(function(){var sel=window.getSelection();var text=sel.toString().trim();if(!text||text.length<2||text.length>40){selToolbar.classList.remove('visible');return}var n=sel.anchorNode,ok=false;while(n){if(n.classList&&n.classList.contains('news-card')){ok=true;break}n=n.parentNode}if(!ok){selToolbar.classList.remove('visible');return}var rect=sel.getRangeAt(0).getBoundingClientRect();selWordSpan.textContent=text;var l=rect.left+rect.width/2-selToolbar.offsetWidth/2,t=rect.bottom+8;if(l<10)l=10;if(l+selToolbar.offsetWidth>window.innerWidth-10)l=window.innerWidth-selToolbar.offsetWidth-10;selToolbar.style.left=l+'px';selToolbar.style.top=t+'px';selToolbar.classList.add('visible');selToolbar._st=text},10)});
+selToolbar.addEventListener('click',function(){var text=selToolbar._st;if(!text)return;var pk=text.toLowerCase(),r=null;if(DICT[pk])r={word:text,meaning:DICT[pk]};else{var ws=text.split(/\s+/);for(var i=0;i<ws.length;i++){r=lookup(ws[i]);if(r)break}}if(r){var rect=selToolbar.getBoundingClientRect();showPopover(rect.left+rect.width/2,rect.top,r.word,r.meaning);addHistory(r.word,r.meaning)}selToolbar.classList.remove('visible');window.getSelection().removeAllRanges()});
+document.addEventListener('click',function(e){if(e.target.closest('.news-card'))return;if(popover.contains(e.target))return;if(e.target===selToolbar||selToolbar.contains(e.target))return;if(e.target.closest('#history-panel')||e.target.closest('#sidebar'))return;popoverTimer=setTimeout(hidePopover,200)});
+popover.addEventListener('mouseenter',function(){if(popoverTimer){clearTimeout(popoverTimer);popoverTimer=null}});
+popover.addEventListener('mouseleave',function(){popoverTimer=setTimeout(hidePopover,300)});
+popClose.addEventListener('click',function(e){e.stopPropagation();hidePopover()});
+window.addEventListener('scroll',function(){hidePopover();selToolbar.classList.remove('visible')},{passive:true});
+historyToggle.addEventListener('click',function(e){e.stopPropagation();renderHistory();historyList.classList.toggle('open')});
+document.addEventListener('click',function(e){if(!historyList.contains(e.target)&&e.target!==historyToggle&&!historyToggle.contains(e.target))historyList.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){hidePopover();selToolbar.classList.remove('visible');historyList.classList.remove('open')}});
+// Sidebar toggle (mobile overlay)
+(function(){
+  var sb=document.getElementById('sidebar'),st=document.getElementById('sidebar-toggle'),bd=document.getElementById('sidebar-backdrop');
+  function openSb(){sb.classList.add('open');bd.classList.add('visible');document.body.style.overflow='hidden'}
+  function closeSb(){sb.classList.remove('open');bd.classList.remove('visible');document.body.style.overflow=''}
+  st.addEventListener('click',function(e){e.stopPropagation();sb.classList.contains('open')?closeSb():openSb()});
+  bd.addEventListener('click',closeSb);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sb.classList.contains('open'))closeSb()});
+  // Close sidebar when a date link is clicked on mobile
+  sb.addEventListener('click',function(e){if(window.innerWidth<=760&&e.target.classList.contains('date-link'))closeSb()});
+  window.addEventListener('resize',function(){if(window.innerWidth>760)closeSb()});
+})();
+// Sidebar archive loader
+(function(){
+  var sd=document.getElementById('sidebar-dates');
+  fetch('/daily-en-news-cloud/archive/index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(dates){
+    if(!dates.length){sd.innerHTML='<p>No archived editions yet.</p>';return}
+    var today='2026-12-15';sd.innerHTML='';
+    dates.forEach(function(d){var a=document.createElement('a');a.className='date-link';a.href='/daily-en-news-cloud/archive/'+d+'.html';a.textContent=d;if(d===today)a.classList.add('active');sd.appendChild(a)})
+  }).catch(function(){sd.innerHTML='<p>Archive index loading...</p>'})
+})();
+updateBadge();
+</script>
+</body>
+</html>
